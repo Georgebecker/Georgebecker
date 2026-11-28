@@ -33,7 +33,7 @@
 <img src="https://img.shields.io/badge/FS%20Imobili%C3%A1ria-fsimobiliaria.top-FF2D20?style=for-the-badge&logo=laravel&logoColor=white&labelColor=1a1b27" alt="FS Imobiliária">
 
 <!-- carrossel:inicio -->
-<img width="100%" src="assets/cursos-carrossel.svg?v=669cba3c" alt="Carrossel com imagens dos cursos em andamento">
+<img width="100%" src="assets/cursos-carrossel-669cba3c.svg" alt="Carrossel com imagens dos cursos em andamento">
 <!-- carrossel:fim -->
 
 </div>

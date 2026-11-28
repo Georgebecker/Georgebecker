@@ -347,6 +347,8 @@ def main(argv: list[str] | None = None) -> int:
 
     imagens = listar_imagens(pasta)
     if not imagens:
+        for antigo in destino.parent.glob(f"{destino.stem}-*.svg"):
+            antigo.unlink()
         if destino.exists():
             destino.unlink()
         atualizar_readme(readme, "")
@@ -360,15 +362,25 @@ def main(argv: list[str] | None = None) -> int:
     )
     slides = [preparar_slide(caminho, args.pdf_pagina) for caminho in imagens]
     conteudo = montar_svg(slides)
+
+    # O GitHub serve a imagem por um proxy que cacheia pelo CAMINHO do arquivo: com
+    # o mesmo nome, a página continua mostrando a versão antiga por horas (query
+    # string não vence esse cache). Por isso a versão entra no nome do arquivo — o
+    # caminho muda exatamente quando o conteúdo muda.
+    versao = hashlib.sha256(conteudo.encode("utf-8")).hexdigest()[:8]
+    base = destino.with_suffix("")
+    destino = base.with_name(f"{base.name}-{versao}{destino.suffix or '.svg'}")
+
     destino.parent.mkdir(parents=True, exist_ok=True)
+    for antigo in base.parent.glob(f"{base.name}-*{destino.suffix or '.svg'}"):
+        if antigo.name != destino.name:
+            antigo.unlink()
+    if base.with_suffix(".svg").exists():
+        base.with_suffix(".svg").unlink()
+
     destino.write_text(conteudo, encoding="utf-8")
 
-    # O GitHub serve imagem por um proxy (camo) que cacheia pela URL. Sem um selo
-    # de versão, gerar de novo mantém a imagem ANTIGA na página por horas. O hash
-    # do conteúdo muda a URL exatamente quando o carrossel muda — cache resolvido
-    # sem truque manual.
-    versao = hashlib.sha256(conteudo.encode("utf-8")).hexdigest()[:8]
-    referencia = f"{destino.relative_to(readme.parent).as_posix()}?v={versao}"
+    referencia = destino.relative_to(readme.parent).as_posix()
     mudou = atualizar_readme(readme, referencia)
     tamanho = destino.stat().st_size
     print(f"carrossel: {len(slides)} imagem(ns) -> {destino} ({tamanho / 1024:.0f} KB)")
