@@ -9,6 +9,17 @@ arquivos. Nada é registrado como concluído antes de ser conferido.
 
 ---
 
+## 2026-11-28 01:10 — fundo do carrossel: escuro fixo, e-mail só como link
+
+- **Fundo:** saiu o fundo desfocado de cada imagem (certificado branco virava faixa
+  cinza-clara). Entrou um degradê fixo `#1a1b27 → #3b4261` com moldura `#414868`,
+  desenhado uma vez atrás de todos os slides. Efeito colateral bom: 346 KB → 328 KB
+  e uma camada de imagem por slide em vez de duas.
+- **Cabeçalho:** os selos do topo viraram `<img>` (não clicáveis). O único link é o
+  **e-mail**, em HTML (`<a href="mailto:…"><img …></a>`) — Markdown dentro do bloco
+  `<div>` não era interpretado e aparecia como texto cru.
+- **Teste:** dois frames do SVG (slides 1 e 4) conferidos em perfis de Chrome novos.
+
 ## 2026-11-28 01:05 — carrossel de cursos: 22 certificados publicados
 
 - **Entrada:** `D:\Projetos\PerfilAdaptativo\img` (material do próprio dono do perfil).

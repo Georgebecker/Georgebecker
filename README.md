@@ -26,7 +26,7 @@
 <br>
 
 <img src="https://img.shields.io/badge/LinkedIn-George%20H.%20Becker-0A66C2?style=for-the-badge&logoColor=white&labelColor=1a1b27" alt="LinkedIn: George H. Becker">
-[![E-mail](https://img.shields.io/badge/E--mail-escrever-3b4261?style=for-the-badge&logo=maildotru&logoColor=white&labelColor=1a1b27)](mailto:contato@ghbecker.com.br)
+<a href="mailto:contato@ghbecker.com.br"><img src="https://img.shields.io/badge/E--mail-escrever-3b4261?style=for-the-badge&logo=maildotru&logoColor=white&labelColor=1a1b27" alt="E-mail: clique para escrever"></a>
 <img src="https://img.shields.io/badge/Site-WWW-7aa2f7?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=1a1b27" alt="Site: WWW">
 <img src="https://img.shields.io/badge/Blog-fsimobiliaria.com-FF5722?style=for-the-badge&logo=blogger&logoColor=white&labelColor=1a1b27" alt="Blog: fsimobiliaria.com">
 <img src="https://img.shields.io/badge/IMOXS-imoxs.com.br-21759B?style=for-the-badge&logo=wordpress&logoColor=white&labelColor=1a1b27" alt="IMOXS">

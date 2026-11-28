@@ -100,8 +100,8 @@ python scripts/gerar_carrossel.py        # grava assets/cursos-carrossel.svg e a
 ```
 
 - **Formatos:** PNG, JPG, WEBP, GIF e **PDF** (página 1; `--pdf-pagina N` escolhe outra).
-- **Sem distorção:** cada imagem entra inteira sobre um fundo desfocado dela mesma;
-  uma 9:16 fica alta e centralizada em vez de esticada.
+- **Sem distorção:** cada imagem entra inteira sobre um fundo escuro fixo (mesma
+  paleta do cabeçalho); uma 9:16 fica alta e centralizada em vez de esticada.
 - **Uma pasta vazia** remove o carrossel do README — nada de imagem quebrada.
 - **Privacidade:** as imagens são embutidas no SVG e vão para o repositório público.
   Use só material seu; EXIF e metadados são descartados na conversão.

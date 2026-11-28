@@ -20,8 +20,9 @@ O script faz o resto:
 (a página 1 é rasterizada em 200 dpi; use `--pdf-pagina N` para escolher outra).
 
 Não há tamanho obrigatório: horizontal, quadrada ou **9:16** funcionam. A imagem
-9:16 aparece alta e centralizada, com um fundo desfocado dela mesma preenchendo
-as laterais — é o que evita esticar ou cortar o conteúdo.
+9:16 aparece alta e centralizada, sobre um **fundo escuro fixo** (a mesma paleta do
+cabeçalho) — é o que evita esticar ou cortar o conteúdo e mantém o quadro coerente
+com o tema escuro do GitHub.
 
 ## Só as suas imagens
 

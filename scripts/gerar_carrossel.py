@@ -14,7 +14,7 @@ Duas armadilhas que este script resolve:
    versionado, sem depender de serviço nenhum.
 2. Material de curso vem em qualquer formato: print horizontal, certificado
    quadrado, story 9:16. Esticar para caber distorce. Aqui cada imagem entra
-   INTEIRA e centralizada sobre um fundo desfocado dela mesma — a 9:16 continua
+   INTEIRA e centralizada sobre um fundo escuro fixo — a 9:16 continua
    legível e o quadro mantém o mesmo tamanho para todas.
 
 Como usar (na raiz do repositório do perfil):
@@ -47,9 +47,15 @@ ALTURA = 260
 MARGEM_VERTICAL = 8
 INTERVALO = 5.0  # segundos que cada imagem fica visível
 TRANSIÇÃO = 0.8  # segundos de esmaecimento entre uma imagem e outra
-QUALIDADE_DA_FRENTE = 80
-QUALIDADE_DO_FUNDO = 60
-FUNDO_PEQUENO = (240, 52)  # fundo é desfocado: não precisa de resolução
+QUALIDADE_DA_FRENTE = 82
+
+# Fundo fixo e escuro (mesma paleta do cabeçalho do perfil). Antes o fundo era a
+# própria imagem desfocada: em certificado branco isso virava um cinza claro, que
+# brigava com o tema escuro do GitHub. Cor fixa resolve para todos e ainda reduz
+# o arquivo, porque cada slide passa a ter uma camada só.
+COR_DO_FUNDO_INICIO = "#1a1b27"
+COR_DO_FUNDO_FIM = "#3b4261"
+COR_DA_MOLDURA = "#414868"
 EXTENSOES = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".pdf"}
 PDF_DPI = 200  # resolução da rasterização: legível sem inflar o arquivo
 TAMANHO_AVISO = 3 * 1024 * 1024  # 3 MB: acima disso o README fica pesado
@@ -153,16 +159,20 @@ def preparar_slide(caminho: Path, pdf_pagina: int = 1) -> tuple[bytes, bytes, in
     Prepara as duas camadas de uma imagem: fundo desfocado e foto inteira.
 
     Entra: caminho da imagem (ou PDF) e, para PDF, qual página usar.
-    Sai: (fundo_jpeg, frente_jpeg, largura_da_frente, altura_da_frente).
+    Sai: (frente_jpeg, largura_da_frente, altura_da_frente).
 
     A frente usa thumbnail(), que só encolhe e mantém a proporção — é o que
     impede distorção. Uma imagem 9:16 fica alta e estreita no meio do quadro; uma
     horizontal ocupa a largura toda. Nenhuma é cortada.
 
+    Não há camada de fundo por imagem: o quadro tem fundo escuro fixo (ver
+    montar_svg). Antes, o fundo desfocado de um certificado branco deixava a
+    faixa cinza-clara, que brigava com o tema escuro do GitHub.
+
     Ao reabrir e salvar como JPEG, todo metadado (EXIF, GPS, nome do aparelho) é
     descartado: o SVG leva só os pixels, nada da ficha do arquivo original.
     """
-    from PIL import Image, ImageEnhance, ImageFilter, ImageOps
+    from PIL import Image, ImageOps
 
     if caminho.suffix.casefold() == ".pdf":
         imagem = _para_rgb(_pdf_para_imagem(caminho, pdf_pagina))
@@ -172,29 +182,12 @@ def preparar_slide(caminho: Path, pdf_pagina: int = 1) -> tuple[bytes, bytes, in
                 aberta.seek(0)  # GIF/WEBP animado: usa o primeiro quadro
             imagem = _para_rgb(ImageOps.exif_transpose(aberta))
 
-    largura_original, altura_original = imagem.size
-
-    # Fundo: cobre o quadro inteiro (crop central), depois desfoca e escurece.
-    fator = max(FUNDO_PEQUENO[0] / largura_original, FUNDO_PEQUENO[1] / altura_original)
-    largura = max(1, round(largura_original * fator))
-    altura = max(1, round(altura_original * fator))
-    reduzida = imagem.resize((largura, altura), Image.Resampling.LANCZOS)
-    esquerda = max(0, (largura - FUNDO_PEQUENO[0]) // 2)
-    topo = max(0, (altura - FUNDO_PEQUENO[1]) // 2)
-    fundo = reduzida.crop((esquerda, topo, esquerda + FUNDO_PEQUENO[0], topo + FUNDO_PEQUENO[1]))
-    fundo = ImageEnhance.Brightness(fundo.filter(ImageFilter.GaussianBlur(6))).enhance(0.45)
-
     # Frente: cabe inteira no quadro, sem ampliar (imagem pequena não vira borrão).
     frente = imagem.copy()
     frente.thumbnail((LARGURA, ALTURA - 2 * MARGEM_VERTICAL), Image.Resampling.LANCZOS)
     largura_frente, altura_frente = frente.size
 
-    return (
-        _jpeg(fundo, QUALIDADE_DO_FUNDO),
-        _jpeg(frente, QUALIDADE_DA_FRENTE),
-        largura_frente,
-        altura_frente,
-    )
+    return (_jpeg(frente, QUALIDADE_DA_FRENTE), largura_frente, altura_frente)
 
 
 def _tempos_da_animacao(indice: int, total: int) -> tuple[list[float], list[float]]:
@@ -236,12 +229,17 @@ def _tempos_da_animacao(indice: int, total: int) -> tuple[list[float], list[floa
     return limpos_tempos, limpos_valores
 
 
-def montar_svg(slides: list[tuple[bytes, bytes, int, int]]) -> str:
+def montar_svg(slides: list[tuple[bytes, int, int]]) -> str:
     """
-    Monta o SVG animado com as imagens embutidas.
+    Monta o SVG animado com as imagens embutidas sobre fundo escuro fixo.
 
-    Entra: lista de (fundo, frente, largura, altura) pronta por preparar_slide().
+    Entra: lista de (frente, largura, altura) pronta por preparar_slide().
     Sai: texto do SVG.
+
+    O fundo é um degradê escuro (a mesma paleta do cabeçalho) desenhado uma vez,
+    atrás de todos os slides: garantia de que certificado branco não transforme a
+    faixa em cinza-claro, e o arquivo fica menor porque não há camada de fundo
+    repetida em cada slide.
 
     Cada slide é um grupo com opacidade animada; os grupos ficam empilhados e só
     um está visível por vez. É o jeito mais simples de "carrossel" que funciona
@@ -254,13 +252,19 @@ def montar_svg(slides: list[tuple[bytes, bytes, int, int]]) -> str:
         f'viewBox="0 0 {LARGURA} {ALTURA}" role="img" aria-label="{ALT}">',
         f"<title>{ALT}</title>",
         "<defs>",
+        '<linearGradient id="fundo" x1="0" y1="0" x2="1" y2="0">',
+        f'<stop offset="0%" stop-color="{COR_DO_FUNDO_INICIO}"/>',
+        f'<stop offset="100%" stop-color="{COR_DO_FUNDO_FIM}"/>',
+        "</linearGradient>",
         f'<clipPath id="janela"><rect width="{LARGURA}" height="{ALTURA}" rx="14"/></clipPath>',
         "</defs>",
-        f'<rect width="{LARGURA}" height="{ALTURA}" rx="14" fill="#0d1117"/>',
+        f'<rect width="{LARGURA}" height="{ALTURA}" rx="14" fill="url(#fundo)"/>',
+        f'<rect x="0.5" y="0.5" width="{LARGURA - 1}" height="{ALTURA - 1}" rx="14" '
+        f'fill="none" stroke="{COR_DA_MOLDURA}"/>',
         '<g clip-path="url(#janela)">',
     ]
 
-    for indice, (fundo, frente, largura_frente, altura_frente) in enumerate(slides):
+    for indice, (frente, largura_frente, altura_frente) in enumerate(slides):
         tempos, valores = _tempos_da_animacao(indice, total)
         key_times = ";".join(f"{tempo:.5f}".rstrip("0").rstrip(".") for tempo in tempos)
         values = ";".join(f"{valor:g}" for valor in valores)
@@ -271,8 +275,6 @@ def montar_svg(slides: list[tuple[bytes, bytes, int, int]]) -> str:
                 f'<g opacity="{1 if indice == 0 else 0}">',
                 f'<animate attributeName="opacity" dur="{duracao}" repeatCount="indefinite" '
                 f'keyTimes="{key_times}" values="{values}"/>',
-                f'<image href="data:image/jpeg;base64,{base64.b64encode(fundo).decode()}" '
-                f'x="0" y="0" width="{LARGURA}" height="{ALTURA}" preserveAspectRatio="none"/>',
                 f'<image href="data:image/jpeg;base64,{base64.b64encode(frente).decode()}" '
                 f'x="{x}" y="{y}" width="{largura_frente}" height="{altura_frente}"/>',
                 "</g>",
