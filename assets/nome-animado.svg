@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 130" width="1200" height="130" role="img" aria-labelledby="tituloNome">
+  <title id="tituloNome">George Herman Becker — gestor em TI, Python e SQL, dados públicos e Loop Engineering</title>
+
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1a1b27"/>
+      <stop offset="100%" stop-color="#3b4261"/>
+    </linearGradient>
+
+    <linearGradient id="corDoNome" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7aa2f7"/>
+      <stop offset="50%" stop-color="#bb9af7"/>
+      <stop offset="100%" stop-color="#7aa2f7"/>
+      <animate attributeName="x1" values="-0.8;1.4" dur="9s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="-0.2;2.0" dur="9s" repeatCount="indefinite"/>
+    </linearGradient>
+
+    <linearGradient id="linha" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7aa2f7"/>
+      <stop offset="100%" stop-color="#bb9af7"/>
+    </linearGradient>
+
+    <clipPath id="recorte">
+      <rect width="1200" height="130"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1200" height="130" fill="url(#fundo)"/>
+
+  <g clip-path="url(#recorte)">
+    <rect x="-420" y="-25" width="170" height="180" fill="#ffffff" opacity="0.07" transform="skewX(-18)">
+      <animate attributeName="x" values="-420;1420" dur="6.5s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <text x="600" y="64" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="50" font-weight="700" letter-spacing="1.5" fill="url(#corDoNome)">George Herman Becker</text>
+
+  <text x="600" y="97" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="19" fill="#c0caf5" opacity="0.92">Python · SQL · dados públicos · Loop Engineering</text>
+
+  <rect x="380" y="112" width="440" height="3" rx="1.5" fill="url(#linha)">
+    <animate attributeName="opacity" values="0.35;1;0.35" dur="4s" repeatCount="indefinite"/>
+  </rect>
+</svg>

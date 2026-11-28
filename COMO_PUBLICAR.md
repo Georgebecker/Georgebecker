@@ -43,10 +43,16 @@ Serviços aprovados hoje (06/11/2026):
 | Serviço | Uso |
 |---|---|
 | `img.shields.io` | badges de tecnologia, contato e apoio — o mais estável |
-| `capsule-render.vercel.app` | faixas de cabeçalho e rodapé |
+| `capsule-render.vercel.app` | faixas de separação (topo e rodapé) |
 | `github-profile-summary-cards.vercel.app` | todos os cards de estatística |
 | `trophy.ryglcloud.net` | troféus (espelho; o original `github-profile-trophy.vercel.app` dá 402) |
 | `komarev.com/ghpvc` | contador de visitantes |
+| `assets/nome-animado.svg` | **não é serviço**: é o cabeçalho animado, arquivo do próprio repositório |
+
+O cabeçalho com o nome é um SVG desenhado aqui (animação SMIL: gradiente que corre,
+faixa de luz e linha que pulsa). Ele não entra no verificador porque não é uma URL
+externa — para conferir, abra o arquivo no navegador e veja se o gradiente se move.
+Trocar a cor do tema significa editar os `stop-color` do arquivo, nada mais.
 
 Fora de propósito: `github-readme-stats.vercel.app` (HTTP 503 por limite de uso — os
 cards de estatística, linguagens e os *pin cards* de repositório saíram por isso) e
