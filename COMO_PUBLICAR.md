@@ -87,6 +87,28 @@ gh repo edit Georgebecker/Georgebecker --add-topic python --add-topic sql --add-
   --add-topic laravel --add-topic fastapi --add-topic docker --add-topic portfolio
 ```
 
+## Carrossel de cursos (opcional)
+
+O bloco entre `<!-- carrossel:inicio -->` e `<!-- carrossel:fim -->`, logo abaixo
+dos contatos, mostra um carrossel com as imagens de cursos. Ele é gerado a partir
+da pasta `img/cursos/` — você não edita Markdown:
+
+```powershell
+pip install -r requirements.txt          # Pillow + PyMuPDF (uma vez)
+# solte as imagens (ou PDFs) em img/cursos/
+python scripts/gerar_carrossel.py        # grava assets/cursos-carrossel.svg e atualiza o README
+```
+
+- **Formatos:** PNG, JPG, WEBP, GIF e **PDF** (página 1; `--pdf-pagina N` escolhe outra).
+- **Sem distorção:** cada imagem entra inteira sobre um fundo desfocado dela mesma;
+  uma 9:16 fica alta e centralizada em vez de esticada.
+- **Uma pasta vazia** remove o carrossel do README — nada de imagem quebrada.
+- **Privacidade:** as imagens são embutidas no SVG e vão para o repositório público.
+  Use só material seu; EXIF e metadados são descartados na conversão.
+
+Para publicar depois de gerar: `git add img/cursos assets/cursos-carrossel.svg README.md`
+e o commit de sempre.
+
 ## Dicas de manutenção
 
 - Projetos em destaque: confira se os links abrem e se a descrição ainda bate com o

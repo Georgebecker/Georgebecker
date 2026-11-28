@@ -1,0 +1,11 @@
+# Dependências dos scripts auxiliares deste repositório.
+# O README em si é texto puro: nada aqui é necessário para lê-lo ou publicá-lo,
+# só para gerar o carrossel a partir das imagens de img/cursos.
+#
+# Versão fixada de propósito: o mesmo Pillow precisa rodar em qualquer máquina,
+# senão a imagem redimensionada sai com outra qualidade sem ninguém mudar nada.
+Pillow==12.3.0
+
+# Converte certificado/diploma em PDF para imagem (página rasterizada em 200 dpi).
+# Sem ele, o carrossel aceita só PNG/JPG/WEBP/GIF.
+PyMuPDF==1.28.0

@@ -32,6 +32,9 @@
 [![IMOXS](https://img.shields.io/badge/IMOXS-imoxs.com.br-21759B?style=for-the-badge&logo=wordpress&logoColor=white&labelColor=1a1b27)](https://imoxs.com.br/)
 [![FS Imobiliária](https://img.shields.io/badge/FS%20Imobili%C3%A1ria-fsimobiliaria.top-FF2D20?style=for-the-badge&logo=laravel&logoColor=white&labelColor=1a1b27)](https://fsimobiliaria.top/)
 
+<!-- carrossel:inicio -->
+<!-- carrossel:fim -->
+
 </div>
 
 ## 👋 Sobre mim
