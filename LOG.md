@@ -9,6 +9,17 @@ arquivos. Nada é registrado como concluído antes de ser conferido.
 
 ---
 
+## 2026-11-28 01:12 — cache do proxy: versão no nome do arquivo
+
+- **Problema:** o `README` apontava para `assets/cursos-carrossel.svg`; mesmo depois
+  de regenerar com fundo escuro, a página continuou mostrando o fundo claro. O
+  `?v=` na URL **não** resolve: o proxy do GitHub (`/raw/`) cacheia pelo caminho.
+- **Correção:** o SVG passa a sair como `assets/cursos-carrossel-<hash>.svg`; o hash
+  vem do conteúdo, então muda exatamente quando o carrossel muda. Versões antigas
+  são apagadas na mesma execução.
+- **Conferido no ar:** `<img src="/Georgebecker/Georgebecker/raw/main/assets/cursos-carrossel-669cba3c.svg">`
+  e captura da página com o degradê escuro.
+
 ## 2026-11-28 01:10 — fundo do carrossel: escuro fixo, e-mail só como link
 
 - **Fundo:** saiu o fundo desfocado de cada imagem (certificado branco virava faixa

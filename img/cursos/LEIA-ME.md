@@ -11,7 +11,8 @@ O script faz o resto:
 
 1. lê todas as imagens desta pasta, em **ordem natural** (1, 2, 10 — não 1, 10, 2);
 2. deixa cada uma **inteira e sem distorção** dentro de um quadro de 1200×260;
-3. grava `assets/cursos-carrossel.svg` (com as imagens embutidas);
+3. grava `assets/cursos-carrossel-<hash>.svg` (com as imagens embutidas; o hash
+   muda quando o conteúdo muda, e as versões antigas são apagadas);
 4. atualiza o bloco `carrossel:inicio` / `carrossel:fim` do `README.md`.
 
 ## O que aceita

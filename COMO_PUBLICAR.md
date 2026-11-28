@@ -103,11 +103,14 @@ python scripts/gerar_carrossel.py        # grava assets/cursos-carrossel.svg e a
 - **Sem distorção:** cada imagem entra inteira sobre um fundo escuro fixo (mesma
   paleta do cabeçalho); uma 9:16 fica alta e centralizada em vez de esticada.
 - **Uma pasta vazia** remove o carrossel do README — nada de imagem quebrada.
+- **Nome com versão:** o SVG sai como `assets/cursos-carrossel-<hash>.svg`. O hash
+  muda quando o conteúdo muda, e é o que vence o cache do proxy do GitHub (com nome
+  fixo, a página continua mostrando o carrossel antigo por horas). As versões
+  anteriores são apagadas na mesma execução.
 - **Privacidade:** as imagens são embutidas no SVG e vão para o repositório público.
   Use só material seu; EXIF e metadados são descartados na conversão.
 
-Para publicar depois de gerar: `git add img/cursos assets/cursos-carrossel.svg README.md`
-e o commit de sempre.
+Para publicar depois de gerar: `git add assets README.md` e o commit de sempre.
 
 ## Dicas de manutenção
 
