@@ -34,6 +34,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import hashlib
 import io
 import re
 import sys
@@ -358,10 +359,16 @@ def main(argv: list[str] | None = None) -> int:
         file=sys.stderr,
     )
     slides = [preparar_slide(caminho, args.pdf_pagina) for caminho in imagens]
+    conteudo = montar_svg(slides)
     destino.parent.mkdir(parents=True, exist_ok=True)
-    destino.write_text(montar_svg(slides), encoding="utf-8")
+    destino.write_text(conteudo, encoding="utf-8")
 
-    referencia = destino.relative_to(readme.parent).as_posix()
+    # O GitHub serve imagem por um proxy (camo) que cacheia pela URL. Sem um selo
+    # de versão, gerar de novo mantém a imagem ANTIGA na página por horas. O hash
+    # do conteúdo muda a URL exatamente quando o carrossel muda — cache resolvido
+    # sem truque manual.
+    versao = hashlib.sha256(conteudo.encode("utf-8")).hexdigest()[:8]
+    referencia = f"{destino.relative_to(readme.parent).as_posix()}?v={versao}"
     mudou = atualizar_readme(readme, referencia)
     tamanho = destino.stat().st_size
     print(f"carrossel: {len(slides)} imagem(ns) -> {destino} ({tamanho / 1024:.0f} KB)")
