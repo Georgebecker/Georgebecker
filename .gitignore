@@ -2,3 +2,13 @@
 .env
 .env.*
 !.env.example
+
+# ---- Imagens de origem do carrossel ----
+# Ficam só na máquina: o SVG publicado ja contem os pixels redimensionados.
+# Versionar os 18 MB de PDFs nao acrescenta nada ao README e expoe metadados.
+# Para versionar mesmo assim, remova as duas linhas abaixo.
+img/cursos/*
+!img/cursos/LEIA-ME.md
+
+# ---- Backups locais do README ----
+backups/

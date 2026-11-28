@@ -9,6 +9,19 @@ arquivos. Nada é registrado como concluído antes de ser conferido.
 
 ---
 
+## 2026-11-28 01:05 — carrossel de cursos: 22 certificados publicados
+
+- **Entrada:** `D:\Projetos\PerfilAdaptativo\img` (material do próprio dono do perfil).
+- **Curadoria antes de gerar:** removidas as duplicatas (PDF + JPG convertido do
+  mesmo documento, `Certificate_page-0001 (1).jpg`, `Conquistas (2).pdf` e a
+  miniatura `CERTIFICADO.png`); **excluído o histórico escolar** (`RVHE.pdf`), por
+  ser documento acadêmico com matrícula e notas, não certificado de curso.
+- **Comando:** `python scripts/gerar_carrossel.py` → 22 slides, 338 KB, 8 s.
+- **Teste antes de publicar:** renderização conferida em 1, 2, 4, 8, 14, 18 e 22
+  slides (9:16, horizontal, quadrado e PDF), em perfis de Chrome separados.
+- **Peso:** originais somam 17,9 MB e ficam **fora do git**; publica-se só o SVG.
+- **Publicação:** commit com `assets/cursos-carrossel.svg` + `README.md`.
+
 ## 2026-11-28 00:52 — carrossel de cursos: geração executada sem imagens
 
 - **Comando:** `python scripts/gerar_carrossel.py`

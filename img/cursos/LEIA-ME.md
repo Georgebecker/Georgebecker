@@ -47,10 +47,15 @@ imagem antes de publicar: pixel de tela não se mascara sozinho.
 
 ```powershell
 python scripts/gerar_carrossel.py
-git add img/cursos assets/cursos-carrossel.svg README.md
+git add assets/cursos-carrossel.svg README.md
 git commit -m "Perfil: cursos no carrossel"
 git push
 ```
+
+**Os originais não vão para o git** (estão no `.gitignore`): só o SVG publicado.
+São 18 MB de PDFs contra 340 KB do carrossel pronto — e o PDF carrega metadados
+que o SVG não carrega. Se você quiser versionar as imagens também, remova o bloco
+`img/cursos/*` do `.gitignore`.
 
 Sem imagem nesta pasta, o script **remove** o carrossel do README — nada de
 imagem quebrada no perfil.
