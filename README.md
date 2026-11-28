@@ -21,16 +21,16 @@
 <br>
 
 **Gestor em TI · WordPress & Web · Python e SQL · Dados e automação com IA**
-📍 Governador Celso Ramos – SC &nbsp;·&nbsp; 🌐 [site WWW](https://www.ghbecker.com.br/)
+📍 Governador Celso Ramos – SC &nbsp;·&nbsp; 🌐 site WWW
 
 <br>
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-George%20H.%20Becker-0A66C2?style=for-the-badge&logoColor=white&labelColor=1a1b27)](https://www.linkedin.com/in/georgehbecker/)
+<img src="https://img.shields.io/badge/LinkedIn-George%20H.%20Becker-0A66C2?style=for-the-badge&logoColor=white&labelColor=1a1b27" alt="LinkedIn: George H. Becker">
 [![E-mail](https://img.shields.io/badge/E--mail-escrever-3b4261?style=for-the-badge&logo=maildotru&logoColor=white&labelColor=1a1b27)](mailto:contato@ghbecker.com.br)
-[![Site](https://img.shields.io/badge/Site-WWW-7aa2f7?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=1a1b27)](https://www.ghbecker.com.br/)
-[![Blog](https://img.shields.io/badge/Blog-fsimobiliaria.com-FF5722?style=for-the-badge&logo=blogger&logoColor=white&labelColor=1a1b27)](https://www.fsimobiliaria.com/)
-[![IMOXS](https://img.shields.io/badge/IMOXS-imoxs.com.br-21759B?style=for-the-badge&logo=wordpress&logoColor=white&labelColor=1a1b27)](https://imoxs.com.br/)
-[![FS Imobiliária](https://img.shields.io/badge/FS%20Imobili%C3%A1ria-fsimobiliaria.top-FF2D20?style=for-the-badge&logo=laravel&logoColor=white&labelColor=1a1b27)](https://fsimobiliaria.top/)
+<img src="https://img.shields.io/badge/Site-WWW-7aa2f7?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=1a1b27" alt="Site: WWW">
+<img src="https://img.shields.io/badge/Blog-fsimobiliaria.com-FF5722?style=for-the-badge&logo=blogger&logoColor=white&labelColor=1a1b27" alt="Blog: fsimobiliaria.com">
+<img src="https://img.shields.io/badge/IMOXS-imoxs.com.br-21759B?style=for-the-badge&logo=wordpress&logoColor=white&labelColor=1a1b27" alt="IMOXS">
+<img src="https://img.shields.io/badge/FS%20Imobili%C3%A1ria-fsimobiliaria.top-FF2D20?style=for-the-badge&logo=laravel&logoColor=white&labelColor=1a1b27" alt="FS Imobiliária">
 
 <!-- carrossel:inicio -->
 <img width="100%" src="assets/cursos-carrossel.svg" alt="Carrossel com imagens dos cursos em andamento">
@@ -176,6 +176,7 @@ Este perfil não é vitrine: é código aberto para ser lido, testado e question
 
 - **Cards de terceiros:** as estatísticas vêm de serviços gratuitos (`github-profile-summary-cards`, `github-profile-trophy`, `shields.io`). Se um deles cair, a imagem simplesmente não aparece — já substituí dois serviços por causa disso e o comentário no topo deste arquivo guarda o histórico. O **cabeçalho animado** é exceção: é um SVG desenhado aqui, em `assets/nome-animado.svg`, e não depende de ninguém.
 - **Somente repositórios públicos:** as tabelas listam o que qualquer pessoa consegue abrir. Rascunho privado não é anunciado como projeto.
+- **Um clique só no cabeçalho:** os selos do topo são imagem, não link — de propósito. O único clique ali é o **e-mail**, que abre o cliente de e-mail já endereçado, sem levar para outra página. O site, o LinkedIn e os demais endereços continuam visíveis no texto e no campo *Website* do perfil.
 - **Estágio declarado:** `ipca-postgres-docker` é rascunho; `PerfilAdaptativo` e `sql_sctec` são MVP local; `bot-indicadores` e `api-cep-valida` estão usáveis; os demais variam entre MVP e projeto publicado. Nenhum é apresentado como produção.
 - **Números com data:** linguagens, repositórios e estrelas foram medidos em **27/11/2026**. Os cards de terceiros recalculam por conta própria e podem ficar até um dia atrasados — quando divergirem, vale o número datado daqui, que saiu direto da API.
 - **Sites com template:** em IMOXS e FS Imobiliária a base é template; o trabalho foi adaptar, publicar e manter.
