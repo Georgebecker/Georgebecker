@@ -19,14 +19,15 @@
 <img width="100%" src="assets/nome-animado.svg" alt="Cabeçalho animado com o nome George Herman Becker, o gradiente que corre e a linha que pulsa">
 <img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=0:7aa2f7,100:bb9af7&height=3&section=header" alt="">
 <br>
+
 **Gestor em TI · WordPress & Web · Python e SQL · Dados e automação com IA**
-📍 Governador Celso Ramos – SC &nbsp;·&nbsp; 🌐 [ghbecker.com.br](https://www.ghbecker.com.br/)
+📍 Governador Celso Ramos – SC &nbsp;·&nbsp; 🌐 [site WWW](https://www.ghbecker.com.br/)
 
 <br>
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-George%20H.%20Becker-0A66C2?style=for-the-badge&logoColor=white&labelColor=1a1b27)](https://www.linkedin.com/in/georgehbecker/)
-[![E-mail](https://img.shields.io/badge/E--mail-contato@ghbecker.com.br-3b4261?style=for-the-badge&logo=maildotru&logoColor=white&labelColor=1a1b27)](mailto:contato@ghbecker.com.br)
-[![Site](https://img.shields.io/badge/Site-ghbecker.com.br-7aa2f7?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=1a1b27)](https://www.ghbecker.com.br/)
+[![E-mail](https://img.shields.io/badge/E--mail-escrever-3b4261?style=for-the-badge&logo=maildotru&logoColor=white&labelColor=1a1b27)](mailto:contato@ghbecker.com.br)
+[![Site](https://img.shields.io/badge/Site-WWW-7aa2f7?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=1a1b27)](https://www.ghbecker.com.br/)
 [![Blog](https://img.shields.io/badge/Blog-fsimobiliaria.com-FF5722?style=for-the-badge&logo=blogger&logoColor=white&labelColor=1a1b27)](https://www.fsimobiliaria.com/)
 [![IMOXS](https://img.shields.io/badge/IMOXS-imoxs.com.br-21759B?style=for-the-badge&logo=wordpress&logoColor=white&labelColor=1a1b27)](https://imoxs.com.br/)
 [![FS Imobiliária](https://img.shields.io/badge/FS%20Imobili%C3%A1ria-fsimobiliaria.top-FF2D20?style=for-the-badge&logo=laravel&logoColor=white&labelColor=1a1b27)](https://fsimobiliaria.top/)
