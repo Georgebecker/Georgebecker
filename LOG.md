@@ -9,6 +9,27 @@ arquivos. Nada é registrado como concluído antes de ser conferido.
 
 ---
 
+## 2026-12-01 18:45 — perfil com o 18º repositório e números refeitos
+
+- **Fonte:** API do GitHub (`/users/Georgebecker`, `/repos`, `/languages`), lida
+  nesta data.
+- **Mudou desde 27/11:** 17 → **18 repositórios públicos**, 4 → **5 seguidores**;
+  estrelas seguem **11**. Entrou o `projetoavaliativo`, criado em 01/12: pipeline
+  Medallion (Raw → Silver → Gold) das Viagens a Serviço do Governo Federal, em
+  PostgreSQL, com notebook de análise e sete topics aplicados.
+- **Linguagens refeitas** (soma de bytes dos 18 repositórios): Python 75,6% ·
+  HTML 11,8% · TypeScript 2,7% · JavaScript 2,6% · Shell 1,8% · Jupyter 1,7% ·
+  demais 3,8%. A queda do Jupyter (31,2% → 1,7%) confirma que o GitHub reindexou o
+  material do professor: `sql_sctec` hoje só devolve Python, Shell e PowerShell.
+- **Afirmações corrigidas por conferência no código-fonte:** `PerfilAdaptativo`
+  passou de três para **seis templates** (+130 tecnologias); `bot-indicadores` tem
+  **6 arquivos de teste**, não 9.
+- **Novo item de transparência:** o `projetoavaliativo` é público, mas com licença
+  de direitos reservados — não é material livre para cópia.
+- **Imagens:** `scripts/conferir_imagens.ps1` conferiu as **44 URLs**, todas HTTP 200.
+- **Arquivos:** `README.md`, `LOG.md`. Backup em
+  `backups/README_georgebecker_2026-12-01_184057.md`.
+
 ## 2026-11-28 01:12 — cache do proxy: versão no nome do arquivo
 
 - **Problema:** o `README` apontava para `assets/cursos-carrossel.svg`; mesmo depois

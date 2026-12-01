@@ -1,4 +1,4 @@
-<!-- Manutenção das imagens — conferido em 27/11/2026: as 44 URLs abaixo responderam HTTP 200.
+<!-- Manutenção das imagens — conferido em 01/12/2026: as 44 URLs abaixo responderam HTTP 200.
      O cabeçalho com o nome NÃO é de terceiro: é assets/nome-animado.svg, desenhado neste
      repositório (SVG com SMIL), por isso não depende de serviço nenhum para animar.
      Em uso:
@@ -48,13 +48,15 @@ Um tipo de projeto se repete: **dado público brasileiro** (Banco Central, IBGE,
 
 Em novembro de 2026 o trabalho andou em três frentes novas: **SQL de verdade em PostgreSQL** (banco criado, carregado e exercitado do zero), um **gerador de README de perfil** que só publica depois de duas aprovações e o **pacote instalável** da extensão de IA para o Blogger.
 
+Em dezembro entrou o **projetoavaliativo**: pipeline **Medallion** (Raw → Silver → Gold) sobre as viagens a serviço do Governo Federal, com oito tabelas em PostgreSQL, carga em blocos e as sete perguntas do curso respondidas em notebook.
+
 ### Classificação deste perfil
 
 | Campo | Valor |
 |---|---|
 | **Propósito** | Reunir os projetos que eu construo e mantenho, com estado real, stack e link direto para o código. |
-| **Maturidade** | Perfil público em manutenção contínua, com **17 repositórios públicos**; cada um declara o próprio estágio (publicado, usável, MVP local ou rascunho). |
-| **O que estou treinando** | Python, SQL/PostgreSQL, modelagem e qualidade de dados, Docker, extensões do Chrome, automação com IA e Loop Engineering. |
+| **Maturidade** | Perfil público em manutenção contínua, com **18 repositórios públicos**; cada um declara o próprio estágio (publicado, usável, MVP local ou rascunho). |
+| **O que estou treinando** | Python, SQL/PostgreSQL, modelagem e qualidade de dados, pipeline Medallion, Docker, extensões do Chrome, automação com IA e Loop Engineering. |
 | **Quem se beneficia** | Recrutadores e colegas que querem ver código real; iniciantes atrás de um primeiro Pull Request. |
 
 ## 🛠️ Tecnologias e ferramentas
@@ -83,26 +85,27 @@ Em novembro de 2026 o trabalho andou em três frentes novas: **SQL de verdade em
 
 ### Linguagens medidas no código
 
-Soma dos bytes de cada linguagem nos **17 repositórios públicos**, lida da API do
-GitHub (`/languages`) em **27/11/2026** — é contagem, não estimativa:
+Soma dos bytes de cada linguagem nos **18 repositórios públicos**, lida da API do
+GitHub (`/languages`) em **01/12/2026** — é contagem, não estimativa:
 
 | Linguagem | Fatia do código |
 |---|---|
-| Python | 52,7% |
-| Jupyter Notebook | 31,2% |
-| HTML | 8,5% |
-| TypeScript | 1,9% |
-| JavaScript | 1,8% |
-| Shell | 1,3% |
-| CSS · PowerShell · PHP · SQL (PLpgSQL) · outros | 2,6% |
+| Python | 75,6% |
+| HTML | 11,8% |
+| TypeScript | 2,7% |
+| JavaScript | 2,6% |
+| Shell | 1,8% |
+| Jupyter Notebook | 1,7% |
+| CSS · PowerShell · PHP · Batchfile · SQL (PLpgSQL) · Jinja · Dockerfile | 3,8% |
 
 A tabela é uma fotografia: a cada projeto novo ela envelhece, e por isso a data fica ao
 lado. Os cards acima se atualizam sozinhos; este quadro é o retrato conferido no dia.
 
-> **Nota sobre os notebooks:** quase todo o Jupyter vem do material de aula copiado do
-> repositório do professor no `sql_sctec`. Essa pasta foi marcada como *vendored* no
-> `.gitattributes` do projeto — quando o GitHub reindexar, a fatia de Jupyter cai e a de
-> Python e SQL sobe. O número acima é o que a API devolvia no momento da conferência.
+> **Nota sobre os notebooks:** em 27/11 o Jupyter era 31,2% porque o GitHub contava o
+> material de aula copiado do repositório do professor no `sql_sctec`. A pasta foi
+> renomeada para `material_professor/` e marcada como *vendored* no `.gitattributes`; o
+> GitHub reindexou e a fatia caiu para 1,7%, que é praticamente só o notebook do
+> `projetoavaliativo`. Com isso o Python subiu de 52,7% para 75,6%.
 
 ## 🏆 Conquistas
 
@@ -112,7 +115,7 @@ lado. Os cards acima se atualizam sozinhos; este quadro é o retrato conferido n
 
 *Cada troféu é um eixo medido pelo [github-profile-trophy](https://github.com/ryo-ma/github-profile-trophy). Os eixos sem pontuação ficaram de fora.*
 
-*Fotografia de 27/11/2026: **17 repositórios públicos**, **11 estrelas** e **4 seguidores**.*
+*Fotografia de 01/12/2026: **18 repositórios públicos**, **11 estrelas** e **5 seguidores**.*
 
 ![Visitantes](https://komarev.com/ghpvc/?username=Georgebecker&label=Visitantes&color=7aa2f7&style=flat)
 
@@ -125,12 +128,13 @@ lado. Os cards acima se atualizam sozinhos; este quadro é o retrato conferido n
 | Projeto | O que é | Stack |
 |---|---|---|
 | [**projeto_loop**](https://github.com/Georgebecker/projeto_loop) | Agente de **Loop Engineering** (DeepSeek Flash) que melhora sistemas em ciclos autônomos e verificáveis — contrato, métrica, log e verificador inclusos. É a base de todos os meus projetos. | `Python` `Agentes` |
-| [**PerfilAdaptativo**](https://github.com/Georgebecker/PerfilAdaptativo) | Gerador de README de perfil que **confere os dados antes de escrever**: validação com laudo, três templates visuais, pré-visualização local no navegador e publicação só depois de duas aprovações amarradas ao SHA-256 do conteúdo. | `Python` `Jinja` `SVG` |
+| [**PerfilAdaptativo**](https://github.com/Georgebecker/PerfilAdaptativo) | Gerador de README de perfil que **confere os dados antes de escrever**: validação com laudo, seis templates visuais, selos para mais de 130 tecnologias, pré-visualização local no navegador e publicação só depois de duas aprovações amarradas ao SHA-256 do conteúdo. | `Python` `Jinja` `SVG` |
 | [**sql_sctec**](https://github.com/Georgebecker/sql_sctec) | Banco de vendas real em **PostgreSQL**: DDL/DML, `JOIN`, agregação, CTE e `VIEW` praticados em 7 exercícios conferidos contra o banco, mais um pipeline em camadas (CSV → RAW → SILVER → gráfico). | `Python` `PostgreSQL` `pandas` |
+| [**projetoavaliativo**](https://github.com/Georgebecker/projetoavaliativo) | Pipeline **Medallion** (Raw → Silver → Gold) sobre as **Viagens a Serviço do Governo Federal**: oito tabelas em PostgreSQL, carga em blocos com os registros recusados gravados e explicados, conversão de moeda e data no padrão brasileiro e as sete perguntas do curso respondidas em notebook, com camada Gold em VIEWs e tabelas agregadas. Projeto avaliativo: público para leitura, com direitos reservados. | `Python` `PostgreSQL` `Jupyter` |
 | [**blogger-ai-seo-assistant**](https://github.com/Georgebecker/blogger-ai-seo-assistant) | Extensão do Chrome (Manifest V3) que leva IA ao editor do Blogger: cria e otimiza posts com **SEO**, gera imagens e ALT e audita o resultado. Chaves **criptografadas** no navegador (BYOK: DeepSeek e Google Gemini). | `TypeScript` `Chrome MV3` `Vite` |
 | [**projeto_becker**](https://github.com/Georgebecker/projeto_becker) | Widget de vitrine do Mercado Livre para o Blogger: um card de produto que troca sozinho a cada 30 s, gerado a partir da lista de links de afiliado e validado em navegador real. Publicado na FS Imobiliária. | `Node.js` `JavaScript` `Playwright` |
 | [**selic-ipca-tracker**](https://github.com/Georgebecker/selic-ipca-tracker) | ETL dos indicadores do Banco Central (Selic, IPCA, IGP-M, INPC) em SQLite, com API FastAPI, painel web e CI no GitHub Actions. | `Python` `FastAPI` `SQLite` |
-| [**bot-indicadores**](https://github.com/Georgebecker/bot-indicadores) | Bot de Telegram que responde PTAX, Selic e IPCA direto da API do BCB — com cache de 60 s, 9 arquivos de teste e log de ciclo. | `Python` `Telegram` |
+| [**bot-indicadores**](https://github.com/Georgebecker/bot-indicadores) | Bot de Telegram que responde PTAX, Selic e IPCA direto da API do BCB — com cache de 60 s, 6 arquivos de teste e log de ciclo. | `Python` `Telegram` |
 | [**combustivelBR**](https://github.com/Georgebecker/combustivelBR) | Preços de combustíveis a partir dos dados abertos da ANP: pipeline em Python, site estático e API opcional. | `Python` `ANP` |
 | [**rigelllm**](https://github.com/Georgebecker/rigelllm) | Prova de conceito de um **Small Language Model em PT-BR treinado do zero**: tokenizer próprio, SFT, quantização GGUF/Ollama e dashboard do pipeline de dados. | `Python` `LLM` `Ollama` |
 
@@ -176,9 +180,10 @@ Este perfil não é vitrine: é código aberto para ser lido, testado e question
 
 - **Cards de terceiros:** as estatísticas vêm de serviços gratuitos (`github-profile-summary-cards`, `github-profile-trophy`, `shields.io`). Se um deles cair, a imagem simplesmente não aparece — já substituí dois serviços por causa disso e o comentário no topo deste arquivo guarda o histórico. O **cabeçalho animado** é exceção: é um SVG desenhado aqui, em `assets/nome-animado.svg`, e não depende de ninguém.
 - **Somente repositórios públicos:** as tabelas listam o que qualquer pessoa consegue abrir. Rascunho privado não é anunciado como projeto.
+- **Projeto avaliativo:** o `projetoavaliativo` é público para leitura e avaliação, mas a licença é de **direitos reservados** — o código não é material livre para cópia. Nos demais, vale a licença de cada repositório.
 - **Um clique só no cabeçalho:** os selos do topo são imagem, não link — de propósito. O único clique ali é o **e-mail**, que abre o cliente de e-mail já endereçado, sem levar para outra página. O site, o LinkedIn e os demais endereços continuam visíveis no texto e no campo *Website* do perfil.
-- **Estágio declarado:** `ipca-postgres-docker` é rascunho; `PerfilAdaptativo` e `sql_sctec` são MVP local; `bot-indicadores` e `api-cep-valida` estão usáveis; os demais variam entre MVP e projeto publicado. Nenhum é apresentado como produção.
-- **Números com data:** linguagens, repositórios e estrelas foram medidos em **27/11/2026**. Os cards de terceiros recalculam por conta própria e podem ficar até um dia atrasados — quando divergirem, vale o número datado daqui, que saiu direto da API.
+- **Estágio declarado:** `ipca-postgres-docker` é rascunho; `projetoavaliativo`, `PerfilAdaptativo` e `sql_sctec` são MVP local; `bot-indicadores` e `api-cep-valida` estão usáveis; os demais variam entre MVP e projeto publicado. Nenhum é apresentado como produção.
+- **Números com data:** linguagens, repositórios, estrelas e seguidores foram medidos em **01/12/2026**. Os cards de terceiros recalculam por conta própria e podem ficar até um dia atrasados — quando divergirem, vale o número datado daqui, que saiu direto da API.
 - **Sites com template:** em IMOXS e FS Imobiliária a base é template; o trabalho foi adaptar, publicar e manter.
 - **Sem SLA:** são projetos de estudo e uso próprio, mantidos em ciclos — não há promessa de disponibilidade nem de prazo.
 
