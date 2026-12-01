@@ -178,17 +178,14 @@ Este perfil não é vitrine: é código aberto para ser lido, testado e question
 
 ## ⚠️ Transparência e limitações
 
-- **Cards de terceiros:** as estatísticas vêm de serviços gratuitos (`github-profile-summary-cards`, `github-profile-trophy`, `shields.io`). Se um deles cair, a imagem simplesmente não aparece — já substituí dois serviços por causa disso e o comentário no topo deste arquivo guarda o histórico. O **cabeçalho animado** é exceção: é um SVG desenhado aqui, em `assets/nome-animado.svg`, e não depende de ninguém.
-- **Somente repositórios públicos:** as tabelas listam o que qualquer pessoa consegue abrir. Rascunho privado não é anunciado como projeto.
-- **Projeto avaliativo:** o `projetoavaliativo` é público para leitura e avaliação, mas a licença é de **direitos reservados** — o código não é material livre para cópia. Nos demais, vale a licença de cada repositório.
-- **Um clique só no cabeçalho:** os selos do topo são imagem, não link — de propósito. O único clique ali é o **e-mail**, que abre o cliente de e-mail já endereçado, sem levar para outra página. O site, o LinkedIn e os demais endereços continuam visíveis no texto e no campo *Website* do perfil.
-- **Estágio declarado:** `ipca-postgres-docker` é rascunho; `projetoavaliativo`, `PerfilAdaptativo` e `sql_sctec` são MVP local; `bot-indicadores` e `api-cep-valida` estão usáveis; os demais variam entre MVP e projeto publicado. Nenhum é apresentado como produção.
-- **Números com data:** linguagens, repositórios, estrelas e seguidores foram medidos em **01/12/2026**. Os cards de terceiros recalculam por conta própria e podem ficar até um dia atrasados — quando divergirem, vale o número datado daqui, que saiu direto da API.
-- **Sites com template:** em IMOXS e FS Imobiliária a base é template; o trabalho foi adaptar, publicar e manter.
-- **Sem SLA:** são projetos de estudo e uso próprio, mantidos em ciclos — não há promessa de disponibilidade nem de prazo.
+- **Cards de terceiros:** as estatísticas vêm de serviços gratuitos; se um cair, a imagem não aparece — já troquei dois provedores por isso e o comentário no topo guarda o histórico. O **cabeçalho animado** é a exceção: um SVG deste repositório (`assets/nome-animado.svg`), sem dependência externa.
+- **Só repositórios públicos, com licenças diferentes:** as tabelas listam o que qualquer pessoa abre; rascunho privado fica de fora. O `projetoavaliativo` é público para leitura, mas tem licença de **direitos reservados** — não é material para cópia.
+- **Estágio e números com data (01/12/2026):** `ipca-postgres-docker` é rascunho; `projetoavaliativo`, `PerfilAdaptativo` e `sql_sctec` são MVP local; `bot-indicadores` e `api-cep-valida` estão usáveis; o resto varia entre MVP e publicado — nada é apresentado como produção. Linguagens, repositórios, estrelas e seguidores saíram da API nessa data; os cards recalculam sozinhos e podem divergir por um dia.
+- **Um clique só no cabeçalho:** os selos do topo são imagem, não link — de propósito. O único clique é o **e-mail**; site, LinkedIn e os demais endereços seguem visíveis no texto e no campo *Website* do perfil.
+- **Sites com template e sem SLA:** em IMOXS e FS Imobiliária a base é template, adaptada e mantida; são projetos de estudo, sem promessa de disponibilidade nem prazo.
 
 ## ☕ Apoie os projetos
-Todo o conteúdo é aberto e o código é livre para estudar. Se algum projeto te ajudou, você pode apoiar:
+O código é aberto para estudar, dentro da licença de cada repositório. Se algum projeto te ajudou, você pode apoiar:
 
 <div align="center">
 

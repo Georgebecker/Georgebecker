@@ -9,6 +9,19 @@ arquivos. Nada é registrado como concluído antes de ser conferido.
 
 ---
 
+## 2026-12-01 19:05 — seção de transparência enxuta
+
+- **Por quê:** pedido do dono — a seção estava longa e repetia ideia em frases
+  compridas.
+- **Antes/depois:** 8 itens → **5**, sem perder fato: cards de terceiros e cabeçalho
+  próprio; só públicos e licença do `projetoavaliativo`; estágio de cada projeto e
+  números datados (fundidos); um clique só no cabeçalho; sites com template e sem SLA
+  (fundidos).
+- **Também conferido nesta passada:** visitantes em **281** (komarev HTTP 200),
+  troféus HTTP 200, linguagens com os mesmos bytes de 18:45, CI de `brasil_saude`
+  (28/11) e `selic-ipca-tracker` (26/10) em `success`.
+- **Arquivos:** `README.md`, `LOG.md`.
+
 ## 2026-12-01 18:45 — perfil com o 18º repositório e números refeitos
 
 - **Fonte:** API do GitHub (`/users/Georgebecker`, `/repos`, `/languages`), lida
